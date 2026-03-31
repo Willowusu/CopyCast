@@ -1,0 +1,5 @@
+{
+  "name": "CopyCast",
+  "description": "A minimal, mobile-friendly podcast app with RSS support and local storage.",
+  "requestFramePermissions": []
+}
