@@ -11,6 +11,8 @@ interface HomeViewProps {
   onAddToQueue: (episode: Episode) => void;
   onSelectPodcast: (podcast: Podcast) => void;
   onToggleSubscribe: (podcast: Podcast) => void;
+  playedEpisodeIds: string[];
+  onTogglePlayed: (episodeId: string) => void;
 }
 
 export const HomeView: React.FC<HomeViewProps> = ({
@@ -19,6 +21,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onAddToQueue,
   onSelectPodcast,
   onToggleSubscribe,
+  playedEpisodeIds,
+  onTogglePlayed,
 }) => {
   const [episodes, setEpisodes] = React.useState<Episode[]>([]);
   const [loading, setLoading] = React.useState(false);
@@ -95,6 +99,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   episode={episode}
                   onPlay={() => onPlay(episode)}
                   onAddToQueue={() => onAddToQueue(episode)}
+                  isPlayed={playedEpisodeIds.includes(episode.id)}
+                  onTogglePlayed={() => onTogglePlayed(episode.id)}
                 />
               ))}
             </div>

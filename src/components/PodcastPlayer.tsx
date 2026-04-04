@@ -2,7 +2,7 @@ import React from 'react';
 import { Episode } from '../types';
 import { Button } from './ui/button';
 import { Slider } from './ui/slider';
-import { Play, Pause, SkipBack, SkipForward, ChevronDown, Bookmark, BookmarkCheck, Timer, Gauge, ListMusic, FileText, X } from 'lucide-react';
+import { Play, Pause, SkipBack, SkipForward, ChevronDown, Bookmark, BookmarkCheck, Timer, Gauge, ListMusic, FileText, X, CheckCircle2 } from 'lucide-react';
 import { format } from 'date-fns';
 import { motion, AnimatePresence } from 'motion/react';
 import {
@@ -19,6 +19,8 @@ interface PlayerProps {
   onClose: () => void;
   isBookmarked: boolean;
   onToggleBookmark: () => void;
+  isPlayed: boolean;
+  onTogglePlayed: () => void;
   currentTime: number;
   duration: number;
   onSeek: (value: number) => void;
@@ -52,6 +54,8 @@ export const PodcastPlayer: React.FC<PlayerProps> = ({
   onClose,
   isBookmarked,
   onToggleBookmark,
+  isPlayed,
+  onTogglePlayed,
   currentTime,
   duration,
   onSeek,
@@ -139,6 +143,10 @@ export const PodcastPlayer: React.FC<PlayerProps> = ({
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
+
+          <Button variant="ghost" size="icon" onClick={onTogglePlayed} className={isPlayed ? 'text-primary' : ''}>
+            <CheckCircle2 className={`h-6 w-6 ${isPlayed ? 'fill-primary/20' : ''}`} />
+          </Button>
 
           <Button variant="ghost" size="icon" onClick={onToggleBookmark}>
             {isBookmarked ? <BookmarkCheck className="h-6 w-6 text-primary" /> : <Bookmark className="h-6 w-6" />}

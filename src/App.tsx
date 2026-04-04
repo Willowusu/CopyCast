@@ -140,7 +140,15 @@ export default function App() {
 
   const handleTimeUpdate = () => {
     if (audioRef.current) {
-      setCurrentTime(audioRef.current.currentTime);
+      const time = audioRef.current.currentTime;
+      setCurrentTime(time);
+      
+      // Automatically mark as played if > 95% complete
+      if (currentEpisode && duration > 0 && time / duration > 0.95) {
+        if (!state.playedEpisodeIds.includes(currentEpisode.id)) {
+          handleTogglePlayed(currentEpisode.id);
+        }
+      }
     }
   };
 
@@ -190,6 +198,17 @@ export default function App() {
         return { ...prev, bookmarks: prev.bookmarks.filter((b) => b.id !== episode.id) };
       } else {
         return { ...prev, bookmarks: [...prev.bookmarks, episode] };
+      }
+    });
+  };
+
+  const handleTogglePlayed = (episodeId: string) => {
+    setState((prev) => {
+      const isPlayed = prev.playedEpisodeIds.includes(episodeId);
+      if (isPlayed) {
+        return { ...prev, playedEpisodeIds: prev.playedEpisodeIds.filter((id) => id !== episodeId) };
+      } else {
+        return { ...prev, playedEpisodeIds: [...prev.playedEpisodeIds, episodeId] };
       }
     });
   };
@@ -331,6 +350,8 @@ export default function App() {
                       episode={episode}
                       onPlay={() => handlePlayEpisode(episode)}
                       onAddToQueue={() => handleAddToQueue(episode)}
+                      isPlayed={state.playedEpisodeIds.includes(episode.id)}
+                      onTogglePlayed={() => handleTogglePlayed(episode.id)}
                     />
                   ))}
                 </div>
@@ -350,6 +371,8 @@ export default function App() {
             onAddToQueue={handleAddToQueue}
             onSelectPodcast={handleSelectPodcast}
             onToggleSubscribe={handleToggleSubscribe}
+            playedEpisodeIds={state.playedEpisodeIds}
+            onTogglePlayed={handleTogglePlayed}
           />
         );
       case 'search':
@@ -375,6 +398,8 @@ export default function App() {
             bookmarks={state.bookmarks}
             onPlay={handlePlayEpisode}
             onAddToQueue={handleAddToQueue}
+            playedEpisodeIds={state.playedEpisodeIds}
+            onTogglePlayed={handleTogglePlayed}
           />
         );
       case 'settings':
@@ -414,6 +439,8 @@ export default function App() {
             onClose={() => setIsPlayerOpen(false)}
             isBookmarked={state.bookmarks.some((b) => b.id === currentEpisode.id)}
             onToggleBookmark={() => handleToggleBookmark(currentEpisode)}
+            isPlayed={state.playedEpisodeIds.includes(currentEpisode.id)}
+            onTogglePlayed={() => handleTogglePlayed(currentEpisode.id)}
             currentTime={currentTime}
             duration={duration}
             onSeek={handleSeek}

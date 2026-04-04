@@ -28,4 +28,5 @@ export interface AppState {
   theme: 'light' | 'dark';
   totalListeningSeconds: number;
   volumeNormalization: boolean;
+  playedEpisodeIds: string[];
 }

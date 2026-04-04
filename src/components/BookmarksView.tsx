@@ -6,9 +6,17 @@ interface BookmarksViewProps {
   bookmarks: Episode[];
   onPlay: (episode: Episode) => void;
   onAddToQueue: (episode: Episode) => void;
+  playedEpisodeIds: string[];
+  onTogglePlayed: (episodeId: string) => void;
 }
 
-export const BookmarksView: React.FC<BookmarksViewProps> = ({ bookmarks, onPlay, onAddToQueue }) => {
+export const BookmarksView: React.FC<BookmarksViewProps> = ({ 
+  bookmarks, 
+  onPlay, 
+  onAddToQueue,
+  playedEpisodeIds,
+  onTogglePlayed
+}) => {
   return (
     <div className="p-6 space-y-8">
       <header>
@@ -24,6 +32,8 @@ export const BookmarksView: React.FC<BookmarksViewProps> = ({ bookmarks, onPlay,
               episode={episode}
               onPlay={() => onPlay(episode)}
               onAddToQueue={() => onAddToQueue(episode)}
+              isPlayed={playedEpisodeIds.includes(episode.id)}
+              onTogglePlayed={() => onTogglePlayed(episode.id)}
             />
           ))}
         </div>

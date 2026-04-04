@@ -10,6 +10,7 @@ const initialState: AppState = {
   theme: 'light',
   totalListeningSeconds: 0,
   volumeNormalization: false,
+  playedEpisodeIds: [],
 };
 
 export const loadState = (): AppState => {
